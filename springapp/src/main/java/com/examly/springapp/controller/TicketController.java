@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/tickets")
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "https://8081-daecaffcbcfdfaeebdcdaacaabbdabadeeaeaead.premiumproject.examly.io")
 public class TicketController {
     private final TicketService ticketService;
 
@@ -53,12 +53,11 @@ public class TicketController {
 
     @PatchMapping("/{id}/status")
     public ResponseEntity<?> updateStatus(@PathVariable Long id, @Valid @RequestBody TicketStatusUpdateDto dto) {
-        // First: check ticket existence
+       
         Optional<Ticket> ticketOpt = ticketService.getTicketById(id);
         if (ticketOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ErrorMessage("Ticket not found"));
         }
-        // Then: check status
         Ticket.TicketStatus status;
         try {
             status = Ticket.TicketStatus.valueOf(dto.getStatus());
@@ -66,7 +65,6 @@ public class TicketController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(new ErrorMessage("Invalid status: " + dto.getStatus()));
         }
-        // Update
         Ticket updated = ticketService.updateTicketStatus(id, status);
         return ResponseEntity.ok(toDto(updated));
     }
@@ -104,7 +102,6 @@ public class TicketController {
         }
     }
 
-    // DTO Conversion helpers
     private TicketDetailsDto toDto(Ticket ticket) {
         List<ResponseDetailsDto> responses = ticket.getResponses() == null ? List.of() :
                 ticket.getResponses().stream()
@@ -131,13 +128,11 @@ public class TicketController {
         );
     }
 
-    // For error message consistency
     private static class ErrorMessage {
         public String message;
         public ErrorMessage(String m) { message = m; }
     }
 
-    // --- Dto definitions for output ---
     public record TicketDetailsDto(Long id, String subject, String description, String status, String priority, String createdBy, java.time.LocalDateTime createdAt, java.time.LocalDateTime updatedAt, List<ResponseDetailsDto> responses) {}
 
     public record ResponseDetailsDto(Long id, String message, String respondedBy, java.time.LocalDateTime respondedAt) {}

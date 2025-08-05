@@ -25,7 +25,7 @@ export const createTicket = async (ticketData) => {
     const response = await axios.post(`${API_BASE_URL}/api/tickets`, ticketData);
     return response.data;
   } catch (err) {
-    throw new Error(err.response?.data?.message || 'Failed to create ticket');
+    throw new Error(err.response?.data?.message || ' create ticket');
   }
 };
 

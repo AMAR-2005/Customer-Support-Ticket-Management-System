@@ -44,7 +44,9 @@ const CreateTicket = () => {
       await createTicket(form);
       navigate('/');
     } catch (e) {
-      setApiError(typeof e === 'string' ? e : 'Failed to create ticket');
+      // const msg = e?.message || 'Failed to create ticket';
+      setApiError(typeof e === 'string' ? e : 'Failed to create');
+      // setApiError(msg);
     } finally {
       setLoading(false);
     }
